@@ -87,9 +87,9 @@ export type Observacao = {
   descricao?: string;
   data: ISODateString;
   tipo: TipoObservacao;
-  estudanteId = Identifier;
-  professorId = Identifier;
-  dimensaoAtitudinalId = Identifier;
+  estudanteId: Identifier;
+  professorId: Identifier;
+  dimensaoAtitudinalId: Identifier;
   criadoEm: ISODateString;
   atualizadoEm: ISODateString;
 };
@@ -98,8 +98,8 @@ export type Devolutiva = {
   id: Identifier;
   descricao: string;
   data: ISODateString;
-  observacaoId = Identifier;
-  professorId = Identifier;
+  observacaoId: Identifier;
+  professorId: Identifier;
   criadoEm: ISODateString;
   atualizadoEm: ISODateString;
 };
