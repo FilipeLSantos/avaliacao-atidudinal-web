@@ -2,7 +2,7 @@ import type { Student } from "@/types/domain";
 import { MOCK_STUDENTS } from "./students";
 
 function delay (ms: number): Promise<void> {
-  return new Promise((resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 } 
 
 export async function listStudents(): Promise<Student[]> {
