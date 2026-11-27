@@ -11,4 +11,36 @@ export type TipoSolicitacao = 'CONVERSA' | 'CONTESTACAO' | 'ESCLARECIMENTO';
 export type StatusSolicitacao = 'PENDENTE' | 'RESOLVIDA' | 'EM_ANALISE' | 'CANCELADA';
 export type StatusAlerta = 'PENDENTE' | 'EM_ACOMPANHAMENTO' | 'RESOLVIDO';
 
+export type Turma = {
+  id: Identifier;
+  nome: string;
+  periodoLetivo: number;
+  criadoEm: ISODateString;
+  atualizadoEm: ISODateString;
+};
 
+export type Disciplina = {
+  id: Identifier;
+  nome: string;
+  cargaHoraria: number;
+  sigla: string;
+  criadoEm: ISODateString;
+  atualizadoEm: ISODateString;
+};
+
+export type Professor = {
+  id: Identifier;
+  nome: string;
+  telefone: string;
+  criadoEm: ISODateString;
+  atualizadoEm: ISODateString;
+};
+
+export type TurmaDisciplina = {
+  id: Identifier;
+  turmaId: Identifier;
+  disciplinaId: Identifier;
+  professorId: Identifier;
+  criadoEm: ISODateString;
+  atualizadoEm: ISODateString;
+};
