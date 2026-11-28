@@ -21,12 +21,31 @@ Sistema web de **avaliação atitudinal de alunos** para escolas. A plataforma p
 
 ## Getting Started
 
-1. **Clone o projeto**: `git clone https://github.com/FilipeLSantos/avaliacao-atidudinal-web.git`
-2. **Instale as dependências**: `npm install` (ou `yarn`)
-3. **Variáveis de ambiente**: copie `.env.example` para um novo `.env`
-4. **Inicie o desenvolvimento**: `npm run dev` (front-end) & `npm run start:dev` (API)
+1. **Clone o repositório e acesse a pasta:**
+   ```bash
+   git clone https://github.com/FilipeLSantos/avaliacao-atidudinal-web.git
+   cd avaliacao-atidudinal-web
+   ```
 
-> ⚠️ Os comandos acima são o padrão e podem mudar conforme a estrutura do projeto evoluir.
+2. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
+
+3. **Inicie o servidor de desenvolvimento:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Acesse no navegador:**
+   - Página principal: [http://localhost:3000](http://localhost:3000)
+   - Visualização de estudantes / componentes: [http://localhost:3000/lab/students](http://localhost:3000/lab/students)
+
+### Outros Comandos Úteis
+
+- `npm run build`: Cria o build de produção da aplicação.
+- `npm run start`: Inicia o servidor em modo de produção (após o build).
+- `npm run lint`: Executa a verificação de código com o ESLint.
 
 ## Equipe
 
