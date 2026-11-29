@@ -1,94 +1,167 @@
 # Avaliação Atitudinal
 
-Sistema web de **avaliação atitudinal de alunos** para escolas. A plataforma permite registrar, acompanhar e consultar o comportamento e a postura dos estudantes (participação, responsabilidade, respeito, colaboração, entre outros), apoiando professores e a coordenação pedagógica na tomada de decisões.
+Sistema web de avaliação atitudinal de estudantes da educação básica, voltado ao acompanhamento de aspectos como responsabilidade, participação, respeito, autonomia, colaboração e convivência.
 
-> 🚧 **Status:** em desenvolvimento. Por enquanto, o projeto é *full stack* (front-end e back-end).
+O sistema propõe uma avaliação qualitativa, sem notas numéricas, considerando quatro perfis: professor, coordenador, estudante e responsável. Neste marco, foram desenvolvidos a modelagem do sistema e uma interface de listagem de estudantes com dados fictícios.
 
-## Documentação
+## 📚 Documentação
 
 | Recurso | Descrição | Link |
-| ------- | --------- | ---- |
-| 🎨 Figma | Design e wireframes (em construção) | [Acessar](https://www.figma.com/design/ALdF0xTPsmtf9AkniZUB4j/Sem-t%C3%ADtulo?node-id=0-1&t=06Jl2IZAPQ612gOB-1) |
-| 📝 Anotações do projeto | Anotações e registros da equipe | *Em breve* |
+|---|---|---|
+| 🎨 Figma | Design e prototipação | [Acessar](https://www.figma.com/design/ALdF0xTPsmtf9AkniZUB4j/Sem-t%C3%ADtulo?node-id=0-1&t=06Jl2IZAPQ612gOB-1) |
+| 📐 UML | Diagrama de classes | [Acessar](public/uml.png) |
+| 🗄️ DER | Diagrama entidade-relacionamento | [Acessar](public/der.png) |
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-[![My Skills](https://skillicons.dev/icons?i=react,nodejs,ts,js,html,css,figma)](https://skillicons.dev)
+[![My Skills](https://skillicons.dev/icons?i=nextjs,react,nodejs,ts,html,css,tailwind,figma)](https://skillicons.dev)
 
-- **Front-end:** React
-- **Back-end:** Node.js
-- **Linguagens:** TypeScript e JavaScript
+- **Front-end:** React e Next.js.
+- **Linguagem:** TypeScript.
+- **Estilização:** HTML, CSS e Tailwind CSS.
+- **Ambiente de execução:** Node.js.
+- **Modelagem:** Astah e Draw.io.
+- **Prototipação:** Figma.
 
-## Getting Started
+## 🚀 Como executar
 
-1. **Clone o repositório e acesse a pasta:**
-   ```bash
-   git clone https://github.com/FilipeLSantos/avaliacao-atidudinal-web.git
-   cd avaliacao-atidudinal-web
-   ```
+### Requisitos
 
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
+- Node.js 22 (recomendado).
+- npm 10 (recomendado).
 
-3. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
+### Instalação
 
-4. **Acesse no navegador:**
-   - Página principal: [http://localhost:3000](http://localhost:3000)
-   - Visualização de estudantes / componentes: [http://localhost:3000/lab/students](http://localhost:3000/lab/students)
+```bash
+git clone https://github.com/FilipeLSantos/avaliacao-atidudinal-web.git
+cd avaliacao-atidudinal-web
+npm install
+npm run dev
+```
 
-### Outros Comandos Úteis
+Acesse a listagem de estudantes em:
 
-- `npm run build`: Cria o build de produção da aplicação.
-- `npm run start`: Inicia o servidor em modo de produção (após o build).
-- `npm run lint`: Executa a verificação de código com o ESLint.
+http://localhost:3000/lab/students
 
-## Equipe
+Para verificar possíveis erros de tipagem:
 
-Todos os participantes atuam de forma colaborativa, sem funções específicas por pessoa.
+```bash
+npx tsc --noEmit
+```
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/Tefo02">
-        <img src="https://github.com/Tefo02.png" width="100px;" alt="Foto de Stefano Lopes"/><br>
-        <sub><b>Stefano Lopes</b></sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/RobertAquino">
-        <img src="https://github.com/RobertAquino.png" width="100px;" alt="Foto de RobertAquino"/><br>
-        <sub><b>RobertAquino</b></sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Iago-RR">
-        <img src="https://github.com/Iago-RR.png" width="100px;" alt="Foto de Iago-RR"/><br>
-        <sub><b>Iago-RR</b></sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/FilipeLSantos">
-        <img src="https://github.com/FilipeLSantos.png" width="100px;" alt="Foto de Filipe Lopes dos Santos"/><br>
-        <sub><b>Filipe Lopes dos Santos</b></sub>
-      </a>
-    </td>
-  </tr>
-</table>
+## 📂 Estrutura do projeto
 
-## Contribute
+```text
+avaliacao-atidudinal-web/
+├── public/
+│   ├── uml.png                 # Diagrama de classes
+│   └── der.png                 # Modelo relacional
+├── src/
+│   ├── app/
+│   │   ├── lab/
+│   │   │   └── students/
+│   │   │       └── page.tsx    # Listagem dos estudantes
+│   │   ├── page.tsx            # Página inicial
+│   │   ├── layout.tsx          # Estrutura das páginas
+│   │   └── globals.css         # Estilização global
+│   ├── components/
+│   │   └── students/
+│   │       └── student-card.tsx # Componente do estudante
+│   ├── lib/
+│   │   └── data/
+│   │       ├── index.ts        # Funções de consulta
+│   │       └── students.ts     # Dados fictícios
+│   └── types/
+│       └── domain.ts          # Tipos do domínio
+├── package.json               # Dependências e comandos
+├── tsconfig.json              # Configuração do TypeScript
+└── README.md                  # Documentação
+```
 
-1. **Clone o projeto**: `git clone https://github.com/FilipeLSantos/avaliacao-atidudinal-web.git`
-2. **Crie uma branch**: `git checkout -b feature/NOME`
-3. **Faça o commit**: `git commit -m "feat: descrição da alteração"`
-4. **Envie para o repositório**: `git push origin feature/NOME` e abra um Pull Request
+## 📋 Artefatos desenvolvidos
 
-## License
+### 1. Diagrama de classes (UML)
 
-Este software está disponível sob a seguinte licença:
+O diagrama foi desenvolvido com base no protótipo do Marco 1, tendo o estudante como entidade central.
 
-- [MIT](LICENSE)
+- A classe `TurmaDisciplina` identifica qual professor ministra determinada disciplina em uma turma.
+- Um estudante pertence a uma turma e pode possuir vários responsáveis.
+- A descrição da observação é opcional para facilitar registros rápidos.
+- A autoavaliação foi definida como uma avaliação geral do estudante.
+- As solicitações podem ser realizadas por estudantes ou responsáveis.
+- Os alertas precoces são previstos como registros gerados automaticamente e acompanhados pela coordenação.
+
+![Diagrama UML](public/uml.png)
+
+### 2. Diagrama entidade-relacionamento (DER)
+
+O DER foi desenvolvido a partir do UML, utilizando tipos de dados do PostgreSQL, identificadores UUID, chaves estrangeiras e timestamps.
+
+A tabela `EstudanteResponsavel` representa o relacionamento muitos para muitos entre estudantes e responsáveis. Foram utilizadas restrições CHECK para limitar valores, UNIQUE para evitar duplicações e índices para auxiliar nas consultas.
+
+A exclusão em cascata foi definida nos vínculos da tabela intermediária.
+
+![Diagrama DER](public/der.png)
+
+### 3. Tipos TypeScript
+
+O arquivo `src/types/domain.ts` representa as entidades do domínio utilizando tipos TypeScript e uniões de literais para as enumerações.
+
+Os identificadores e as datas são representados por strings. Também foi definido o tipo genérico `ActionResult<T>` para representar resultados de operações.
+
+### 4. Dados mock
+
+O arquivo `src/lib/data/students.ts` contém 15 estudantes fictícios, com UUIDs, datas ISO 8601 e os status ATIVO, INATIVO e TRANSFERIDO.
+
+O array foi definido como readonly para evitar alterações indevidas nos dados originais.
+
+### 5. Funções de consulta
+
+O arquivo `src/lib/data/index.ts` contém duas funções assíncronas:
+
+- `listStudents()`: retorna a lista de estudantes.
+- `getStudent(id)`: retorna um estudante ou null caso não seja encontrado.
+
+As funções simulam a latência de uma consulta ao banco de dados e retornam cópias dos registros.
+
+### 6. Componente StudentCard
+
+O componente recebe os dados do estudante por props e apresenta seu nome, matrícula e status.
+
+Não realiza consultas internas nem gerencia estados próprios. Utiliza elementos HTML semânticos, atributos de acessibilidade e cores distintas para cada status.
+
+### 7. Página StudentsPage
+
+A página utiliza `useEffect` e `useState` para consultar os dados e apresentar os estudantes por meio do componente StudentCard.
+
+Foram implementados quatro estados: carregamento, erro, vazio e sucesso. Também foi utilizada uma flag de cancelamento para evitar atualizações de estado após a desmontagem do componente.
+
+## ⚠️ Observações e limitações
+
+Neste marco, o banco de dados foi apenas modelado e a aplicação utiliza dados fictícios.
+
+As funcionalidades de autenticação, cadastro, edição, exclusão, avaliações e geração automática de alertas não foram implementadas nesta etapa.
+
+Os atributos do domínio e os valores das enumerações foram definidos em português para manter a consistência entre os artefatos.
+
+## 👥 Equipe
+
+Todos os participantes atuam de forma colaborativa.
+
+| Integrante | GitHub |
+|---|---|
+| Stefano Lopes | [Tefo02](https://github.com/Tefo02) |
+| RobertAquino | [RobertAquino](https://github.com/RobertAquino) |
+| Iago-RR | [Iago-RR](https://github.com/Iago-RR) |
+| Filipe Lopes dos Santos | [FilipeLSantos](https://github.com/FilipeLSantos) |
+
+## 🤝 Contribuição
+
+1. Clone o repositório.
+2. Crie uma branch com `git checkout -b feature/NOME`.
+3. Realize as alterações e faça o commit.
+4. Envie a branch e abra um Pull Request.
+
+## 📄 Licença
+
+Este projeto está disponível sob a licença MIT.
