@@ -5,11 +5,15 @@ export type ActionResult<T> =
   | { ok: true; data: T }
   | { ok: false; error: string };
 
-export type TipoObservacao = 'POSITIVA' | 'NEUTRA' | 'ATENCAO';
-export type StatusEstudante = 'ATIVO' | 'INATIVO' | 'TRANSFERIDO';
-export type TipoSolicitacao = 'CONVERSA' | 'CONTESTACAO' | 'ESCLARECIMENTO';
-export type StatusSolicitacao = 'PENDENTE' | 'RESOLVIDA' | 'EM_ANALISE' | 'CANCELADA';
-export type StatusAlerta = 'PENDENTE' | 'EM_ACOMPANHAMENTO' | 'RESOLVIDO';
+export type TipoObservacao = "POSITIVA" | "NEUTRA" | "ATENCAO";
+export type StatusEstudante = "ATIVO" | "INATIVO" | "TRANSFERIDO";
+export type TipoSolicitacao = "CONVERSA" | "CONTESTACAO" | "ESCLARECIMENTO";
+export type StatusSolicitacao =
+  | "PENDENTE"
+  | "RESOLVIDA"
+  | "EM_ANALISE"
+  | "CANCELADA";
+export type StatusAlerta = "PENDENTE" | "EM_ACOMPANHAMENTO" | "RESOLVIDO";
 
 export type Turma = {
   id: Identifier;
@@ -66,8 +70,16 @@ export type Responsavel = {
   atualizadoEm: ISODateString;
 };
 
+export type EstudanteResponsavel = {
+  id: Identifier;
+  estudanteId: Identifier;
+  responsavelId: Identifier;
+  criadoEm: ISODateString;
+  atualizadoEm: ISODateString | null;
+};
+
 export type Coordenador = {
-  id: Identifier
+  id: Identifier;
   nome: string;
   telefone: string;
   criadoEm: ISODateString;
@@ -84,7 +96,7 @@ export type DimensaoAtitudinal = {
 
 export type Observacao = {
   id: Identifier;
-  descricao?: string;
+  descricao: string | null;
   data: ISODateString;
   tipo: TipoObservacao;
   estudanteId: Identifier;
@@ -132,13 +144,14 @@ export type IntervencaoPedagogica = {
   estudanteId: Identifier;
   coordenadorId: Identifier;
   alertaPrecoceId?: Identifier | null;
-  criadoEm: Identifier;
-  atualizadoEm: Identifier;
+  criadoEm: ISODateString;
+  atualizadoEm: ISODateString | null;
 };
 
 type SolicitacaoBase = {
   id: Identifier;
   mensagem: string;
+  estudanteReferenteId: Identifier;
   status: StatusSolicitacao;
   criadoEm: ISODateString;
   atualizadoEm: ISODateString;
@@ -149,8 +162,10 @@ type SolicitacaoAutor =
   | { responsavelId: Identifier; estudanteId?: never };
 
 type SolicitacaoContexto =
-  | { tipo: 'CONTESTACAO'; observacaoId: Identifier; devolutivaId?: never }
-  | { tipo: 'ESCLARECIMENTO'; devolutivaId: Identifier; observacaoId?: never }
-  | { tipo: 'CONVERSA'; observacaoId?: never; devolutivaId?: never };
+  | { tipo: "CONTESTACAO"; observacaoId: Identifier; devolutivaId?: never }
+  | { tipo: "ESCLARECIMENTO"; devolutivaId: Identifier; observacaoId?: never }
+  | { tipo: "CONVERSA"; observacaoId?: never; devolutivaId?: never };
 
-export type Solicitacao = SolicitacaoBase & SolicitacaoAutor & SolicitacaoContexto;
+export type Solicitacao = SolicitacaoBase &
+  SolicitacaoAutor &
+  SolicitacaoContexto;
