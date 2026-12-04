@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getStudent } from "@/lib/data";
-import type { StatusEstudante, Student } from "@/types/domain";
+import type { StatusEstudante} from "@/types/domain";
 
 const STATUS_LABELS : Record<StatusEstudante, string>={
     ATIVO: "Ativo",

@@ -1,21 +1,21 @@
 import Link from "next/link";
-import {ListStudents} from "@/lib/data";
-import type {StatusStudants} from "@/types/domain";
+import {listStudents} from "@/lib/data";
+import type {StatusEstudante} from "@/types/domain";
 
-const STATUS_LABELS: Record<StatusStudants, string> = {
+const STATUS_LABELS: Record<StatusEstudante, string> = {
   ATIVO: "Ativo",
   INATIVO: "Inativo",
   TRANSFERIDO: "Transferido",
 };
 
-const STATUS_STYLES: Record<StatusStudants, string> = {
+const STATUS_STYLES: Record<StatusEstudante, string> = {
   ATIVO: "bg-emerald-100 text-emerald-900",
   INATIVO: "bg-slate-200 text-slate-800",
   TRANSFERIDO: "bg-amber-100 text-amber-900",
 };
 
 export default async function StudentPage(){
-  const students = await ListStudents();
+  const students = await listStudents();
 
   if (students.length === 0) {
     return (
