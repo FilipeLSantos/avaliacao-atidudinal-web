@@ -1,17 +1,49 @@
-import type { Student } from "@/types/domain";
-import { MOCK_STUDENTS } from "./students";
+import type { StatusEstudante, Student } from "@/types/domain";
+import type { Tables } from "@/types/database.types";
+import { createClient } from "@/lib/supabase/server";
 
-function delay (ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-} 
+type EstudanteRow = Tables<"estudante">;
+
+function mapRowToStudent(row: EstudanteRow): Student {
+  return {
+    id: row.id,
+    nome: row.nome,
+    matricula: row.matricula,
+    dataNascimento: row.data_nascimento,
+    status: row.status_estudante as StatusEstudante,
+    turmaId: row.turma_id,
+    criadoEm: row.criado_em,
+    atualizadoEm: row.atualiza_em,
+  };
+}
 
 export async function listStudents(): Promise<Student[]> {
-  await delay(700);
-  return MOCK_STUDENTS.map((student) => ({ ...student }));
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("estudante")
+    .select("*")
+    .order("nome", { ascending: true });
+
+  if (error) {
+    throw new Error(`Erro ao listar estudantes: ${error.message}`);
+  }
+
+  return (data ?? []).map(mapRowToStudent);
 }
 
 export async function getStudent(id: string): Promise<Student | null> {
-  await delay(550);
-  const found = MOCK_STUDENTS.find((student) => student.id === id);
-  return found ? { ...found } : null;
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("estudante")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Erro ao buscar estudante: ${error.message}`);
+  }
+
+  return data ? mapRowToStudent(data) : null;
 }
