@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Manrope } from "next/font/google";
 import { ThemeProvider } from "@/lib/theme/theme-provider";
+import { LiquidGlassLoader } from "@/components/liquid-glass/liquid-glass-loader";
 import "./globals.css";
 
 const inter = Inter({
@@ -58,7 +59,10 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
       </head>
       <body className="min-h-full flex flex-col bg-fundo font-sans text-texto">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <LiquidGlassLoader />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
