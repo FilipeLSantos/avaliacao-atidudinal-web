@@ -130,11 +130,23 @@ O componente recebe os dados do estudante por props e apresenta seu nome, matrí
 
 Não realiza consultas internas nem gerencia estados próprios. Utiliza elementos HTML semânticos, atributos de acessibilidade e cores distintas para cada status.
 
-### 7. Página StudentsPage
+### 7. Páginas de listagem, detalhes e estados especiais
 
-A página utiliza `useEffect` e `useState` para consultar os dados e apresentar os estudantes por meio do componente StudentCard.
+A página `src/app/students/page.tsx` foi reescrita como Server Component assíncrono que consulta diretamente o Supabase via `listStudents()` no servidor e repassa os dados para o Client Component `StudentsListView`, responsável pela busca com debounce (300 ms), filtros por status e cards de resumo quantitativo.
 
-Foram implementados quatro estados: carregamento, erro, vazio e sucesso. Também foi utilizada uma flag de cancelamento para evitar atualizações de estado após a desmontagem do componente.
+A navegação completa sob `/students` conta com layout compartilhado (`src/app/students/layout.tsx`), página dinâmica de detalhes em `<dl>` (`src/app/students/[studentId]/page.tsx`) com botão de retorno no layout aninhado, estados automáticos de carregamento (`loading.tsx`) e erro (`error.tsx`), redirecionamento da raiz `/` para `/students` e página `404` personalizada (`src/app/not-found.tsx`).
+
+### 8. Estilização e decisões de design
+
+A interface foi estilizada seguindo Tailwind CSS v4 com abordagem CSS-first, sem cores literais ou valores mágicos espalhados no JSX:
+
+- **Tokens de design (`src/app/globals.css`):** todas as cores semânticas, fontes (`Inter`, `Manrope` e `IBM Plex Mono` carregadas via `next/font/google`), espaçamentos e raios de borda são declarados como custom properties mapeadas em `@theme inline`.
+- **Paleta e tema claro/escuro:**
+  - *Tema claro:* fundo em linho quente (`#f4efe6`), cards em branco-creme (`#faf9f6`), verde pinho/folha (`#163a3a` e `#1e4d36`) para ações primárias e rodapé, e acentos semânticos por status (`Ativo` verde, `Transferido` âmbar e `Inativo` neutro).
+  - *Tema escuro:* base preta e grafite (`#070809` e `#111214`) com texto claro (`#f4f6f5` e `#b8c0c6`) e destaques em verde esmeralda (`#2eb872` e `#4ade80`), preservando contraste WCAG AA nos dois temas.
+  - A alternância usa o atributo `data-theme` no `<html>` gerenciado por `ThemeProvider` (`src/lib/theme/theme-provider.tsx`), com persistência em `localStorage`, script inline anti-FOUC no `<head>` (`suppressHydrationWarning`) e controle deslizante `Claro | Escuro` (`ThemeToggle`).
+- **Componentes e acessibilidade:** utilitário `cn()` (`src/lib/utils/cn.ts`, combinando `clsx` e `tailwind-merge`), componentes com variantes tipadas via CVA (`Button`, `TextField` com `useId`, `aria-describedby`, `aria-invalid` e `role="alert"`, `StatusBadge` e `StudentAvatar`), ícones via `lucide-react`, cabeçalho flutuante com efeito Liquid Glass (`public/vendor/liquid-glass/`), logo próprio (`public/images/logo.svg`), rodapé institucional e indicador `focus-visible` em todos os elementos interativos.
+- **Responsividade e breakpoints:** layout mobile-first validado em `375 px` (mobile — grade de 1 coluna nos cards, 2×2 nos resumos e filtros, cabeçalho compacto), `768 px` (`sm:`/`md:` — grade de 2 colunas nos cards e 4 resumos em linha) e `1280 px` (`lg:` — grade de 3 colunas na listagem e distribuição simétrica em 6 colunas na página de detalhes).
 
 ## ⚠️ Observações e limitações
 
