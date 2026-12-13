@@ -18,13 +18,15 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     const el = sliderRef.current;
     if (!el) return;
 
-    // evita sombrear o setter do custom element antes dele registrar
+    // evita sombrear ou chamar o setter antes do elemento conectar
     const sincronizar = () => {
       el.setAttribute("value", resolvedTheme);
       if (Object.prototype.hasOwnProperty.call(el, "value")) {
         Reflect.deleteProperty(el, "value");
       }
-      el.value = resolvedTheme;
+      if (el.isConnected) {
+        el.value = resolvedTheme;
+      }
     };
 
     if (
@@ -74,7 +76,6 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     <div className={cn("inline-flex items-center", className)}>
       <lg-segmented
         ref={sliderRef}
-        value={resolvedTheme}
         label="Alternar tema entre claro e escuro"
         refraction="8"
         bezel="0.45"
