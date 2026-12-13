@@ -1,32 +1,34 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+
 type StudentsErrorProps = {
-    error: Error & {digest?: string};
-    reset: () => void;
+  error: Error & { digest?: string };
+  reset: () => void;
 };
 
-export default function StudentsError({error, reset}: StudentsErrorProps){
-    return(
-        <div
-            role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 p-6 text-red-900"
-        >
-            <h2 className="text-lg font-semibold">
-                Não foi possível carregar os estudantes
-            </h2>
+export default function StudentsError({ error, reset }: StudentsErrorProps) {
+  return (
+    <div
+      role="alert"
+      className="rounded-cartao border border-perigo-borda bg-perigo-fundo p-cartao text-perigo-texto shadow-xs sm:p-6"
+    >
+      <p className="text-xs font-bold uppercase tracking-wider">
+        Falha na consulta
+      </p>
+      <h2 className="mt-1 font-display text-lg font-bold">
+        Não foi possível carregar os estudantes
+      </h2>
 
-            <p className="mt-1 text-sm text-red-700">
-                {error.message || "Ocorreu um erro inesperado ao buscar os dados."}
-            </p>
+      <p className="mt-2 text-sm opacity-90">
+        {error.message || "Ocorreu um erro inesperado ao buscar os dados."}
+      </p>
 
-            <button
-                type="button"
-                onClick={reset}
-                className="mt-4 rounded-md bg-red-900 px-4 py-2 text-sm font-medium text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-900"
-            >
-                Tentar novamente
-            </button>
-        </div>
-
-    );
+      <div className="mt-5">
+        <Button variant="danger" size="md" onClick={reset}>
+          Tentar novamente
+        </Button>
+      </div>
+    </div>
+  );
 }

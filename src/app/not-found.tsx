@@ -1,19 +1,35 @@
-import Link  from "next/link";
+import Link from "next/link";
+import { GlassHeader } from "@/components/layout/glass-header";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils/cn";
 
-export default function NotFound(){
-    return(
-        <main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-4 text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">Erro 404</p>
-            <h1 className="mt-2 text-3xl font-bold text-slate-900">Página não encontrada</h1>
-            <p className="mt-2 text-sm text-slate-600">
-                O recurso que você procura não existe ou foi removido.
-            </p>
-            <Link
-                href="/students"
-                className="mt-6 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-            >
-                Voltar para estudantes
-            </Link>
-    </main>
-    );
+export default function NotFound() {
+  return (
+    <div className="flex min-h-screen flex-col bg-fundo text-texto">
+      <GlassHeader />
+
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 py-12 text-center sm:px-6">
+        <div className="w-full rounded-cartao border border-borda bg-superficie p-cartao shadow-sm sm:p-8">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-destaque">
+            Erro 404
+          </p>
+          <h1 className="mt-2 font-display text-2xl font-bold text-texto sm:text-3xl">
+            Página não encontrada
+          </h1>
+          <p className="mt-2 text-sm text-texto-suave">
+            O recurso ou estudante que você procura não existe ou foi removido.
+          </p>
+          <Link
+            href="/students"
+            className={cn(
+              buttonVariants({ variant: "primary", size: "md" }),
+              "mt-6",
+            )}
+          >
+            Voltar para estudantes
+          </Link>
+        </div>
+      </main>
+    </div>
+  );
 }
